@@ -1,0 +1,8 @@
+# YOLOv8 dataset config for the Eurobot 2025 plank detector.
+# Put the 138 labelled photos in images/train and images/val (see README).
+path: .
+train: images/train
+val: images/val
+
+names:
+  0: lou7a   # "plank" in Tunisian Arabic: the wooden planks of the Eurobot 2025 game

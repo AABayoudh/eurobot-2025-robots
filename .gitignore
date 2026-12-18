@@ -1,0 +1,21 @@
+build/
+.pio/
+*.hex
+*.elf
+*.bin
+*.pdsbak
+*.workspace
+Backup Of *
+.vscode/
+.DS_Store
+Thumbs.db
+secrets.h
+.env
+__pycache__/
+*.pyc
+runs/
+*.pt
+*.onnx
+vision/images/
+vision/labels/
+jetson.txt
