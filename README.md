@@ -2,7 +2,7 @@
 
 Robots built by our team for **Eurobot 2025** (team leader: Amen Allah Bayoudh): a main robot with stepper-steered wheel modules, controlled by an Arduino Mega and a Jetson Nano, and several small ESP32 robots (PAMIs, the small autonomous robots released near the end of a Eurobot match).
 
-> **What is and isn't here.** The ROS 2 workspace for the main robot (LiDAR SLAM with an RPLIDAR A1M8 on the Jetson Nano, navigation, and the Gazebo simulation) lived on the Jetson and was lost. This repository holds everything that survived: the Mega firmware, the Jetson-side serial and encoder script, the PAMI firmware, and the plank-detection training setup.
+> **What came next.** After Eurobot 2025 we rebuilt the main robot into a bigger autonomous robot: four steerable wheel modules, ROS 2 with LiDAR SLAM (RPLIDAR A1M8) and navigation on the Jetson Nano, developed and tested in Gazebo. That project's code was lost. This repository holds the Eurobot version it grew from: the Mega firmware, the Jetson serial and encoder script, the PAMI firmware and the plank-detection training setup.
 
 ## Repository layout
 
@@ -28,7 +28,7 @@ flowchart LR
     ENC[Wheel encoders<br/>interrupts 19/20] --> MEGA
 ```
 
-**Steering.** Each wheel module is steered by a stepper motor. The firmware sets the drivers to 1/32 microstepping through the M0–M2 pins (functions for full, 1/2, 1/4, 1/8, 1/16 and 1/32 step are included), clamps the commanded angle to 0–90° and converts it to steps.
+**Steering.** Each wheel module is steered by a stepper motor. In this Eurobot version the Mega drives two stepper channels with the same step pulses, so the modules steer together; the later ROS 2 robot moved to four modules. The firmware sets the drivers to 1/32 microstepping through the M0–M2 pins (functions for full, 1/2, 1/4, 1/8, 1/16 and 1/32 step are included), clamps the commanded angle to 0–90° and converts it to steps.
 
 **Drive modes** (`mode` in the firmware and in the serial protocol):
 
